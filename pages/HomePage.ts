@@ -29,7 +29,13 @@ export class HomePage {
                 exact: true
             });
     }
+    async clickLogin() {
+        await this.loginLink.click();
+}
 
+    async clickRegister() {
+        await this.registrationLink.click();
+}
     async navigateToHomePage() {
         await this.page.goto('/'); // reusable method
     }

@@ -52,4 +52,20 @@ test('HP_005 - Verify Register link is visible', async () => {
 
 });
 
+test('HP_006 - Verify Login page navigation', async ({ page }) => {
 
+    await homePage.clickLogin();
+
+    await expect(page).toHaveURL('/login');
+
+});
+
+test('HP_007 - Verify Register section navigation', async ({ page }) => {
+
+    await homePage.clickRegister();
+
+    await expect(page).toHaveURL('/#begin');
+
+    await expect(page.locator('#begin')).toBeInViewport();
+
+});
