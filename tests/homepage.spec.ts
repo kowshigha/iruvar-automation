@@ -1,71 +1,41 @@
 
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
+import { test, expect } from '../fixtures/baseTest';
 
+test.describe('Iruvar Homepage Tests', () => {
 
-   let homePage: HomePage;
-
-    test.beforeEach(async ({ page }) => {
-        homePage = new HomePage(page);
+    test.beforeEach(async ({ homePage }) => {
         await homePage.navigateToHomePage();
     });
 
-test('HP_001 - Verify homepage loads successfully', async ({ page }) => {
+    test('HP_001 - Verify homepage loads successfully', async ({ page }) => {
+        await expect(page).toHaveURL('/');
+    });
 
-    const homePage = new HomePage(page);
+    test('HP_002 - Verify Iruvar logo is visible', async ({ homePage }) => {
+        await expect(homePage.logo).toBeVisible();
+    });
 
-    await homePage.navigateToHomePage();
+    test('HP_003 - Verify main navigation is visible', async ({ homePage }) => {
+        await expect(homePage.navigation).toBeVisible();
+    });
 
-    await expect(page).toHaveURL('/');
+    test('HP_004 - Verify Member login link is visible', async ({ homePage }) => {
+        await expect(homePage.loginLink).toBeVisible();
+    });
 
-});
+    test('HP_005 - Verify Register link is visible', async ({ homePage }) => {
+        await expect(homePage.registrationLink).toBeVisible();
+    });
 
-test('HP_002 - Verify Iruvar logo is visible', async ({ page }) => {
+    test('HP_006 - Verify Login page navigation', async ({ homePage, page }) => {
+        await homePage.clickLogin();
+        await expect(page).toHaveURL('/login');
+    });
 
-    const homePage = new HomePage(page);
-
-    await homePage.navigateToHomePage();
-
-    await expect(homePage.logo).toBeVisible();
-
-});
-test('HP_003 - Verify main navigation is visible', async ({ page }) => {
-
-    const homePage = new HomePage(page);
-
-    await homePage.navigateToHomePage();
-
-    await expect(homePage.navigation).toBeVisible();
-
-});
-
-
-test('HP_004 - Verify Member login link is visible', async () => {
-
-    await expect(homePage.loginLink).toBeVisible();
-
-});
-
-test('HP_005 - Verify Register link is visible', async () => {
-
-    await expect(homePage.registrationLink).toBeVisible();
-
-});
-
-test('HP_006 - Verify Login page navigation', async ({ page }) => {
-
-    await homePage.clickLogin();
-
-    await expect(page).toHaveURL('/login');
-
-});
-
-test('HP_007 - Verify Register section navigation', async ({ page }) => {
-
-    await homePage.clickRegister();
-
-    await expect(page).toHaveURL('/#begin');
-
-    await expect(page.locator('#begin')).toBeInViewport();
+    test('HP_007 - Verify Register section navigation', async ({ homePage, page }) => {
+        await homePage.clickRegister();
+        await expect(page).toHaveURL('/#begin');
+        await expect(page.locator('#begin')).toBeInViewport();
+    });
 
 });
