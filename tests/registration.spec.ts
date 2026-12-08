@@ -1,6 +1,7 @@
 
 import { test, expect } from '../fixtures/baseTest';
 import { profileOptions } from '../test-data/registrationData';
+import { registrationTestData } from '../test-data/registrationData';
 
 test.describe('Iruvar Registration Tests', () => {
 
@@ -99,5 +100,62 @@ test('REG_010 - Verify Female selection', async ({ registrationPage }) => {
         .toHaveAttribute('aria-pressed', 'false');
 
 });
+
+test('REG_011 - Verify email field is visible', async ({ registrationPage }) => {
+    await expect(registrationPage.emailInput).toBeVisible();
+});
+
+test('REG_012 - Verify email field accepts input', async ({ registrationPage }) => {
+    await registrationPage.enterEmail(registrationTestData.email);
+
+    await expect(registrationPage.emailInput)
+        .toHaveValue(registrationTestData.email);
+});
+
+test('REG_013 - Verify email field is mandatory', async ({ registrationPage }) => {
+    await expect(registrationPage.emailInput)
+        .toHaveAttribute('required', '');
+});
+
+test('REG_014 - Verify password field is visible', async ({ registrationPage }) => {
+    await expect(registrationPage.passwordInput).toBeVisible();
+});
+
+test('REG_015 - Verify password field accepts input', async ({ registrationPage }) => {
+    await registrationPage.enterPassword(registrationTestData.password);
+
+    await expect(registrationPage.passwordInput)
+        .toHaveValue(registrationTestData.password);
+});
+
+test('REG_016 - Verify password is masked by default', async ({ registrationPage }) => {
+    await expect(registrationPage.passwordInput)
+        .toHaveAttribute('type', 'password');
+});
+
+test('REG_017 - Verify password minimum length', async ({ registrationPage }) => {
+    await expect(registrationPage.passwordInput)
+        .toHaveAttribute('minlength', '8');
+});
+
+test('REG_018 - Verify password field is mandatory', async ({ registrationPage }) => {
+    await expect(registrationPage.passwordInput)
+        .toHaveAttribute('required', '');
+});
+
+test('REG_019 - Verify show and hide password functionality', async ({ registrationPage }) => {
+    await registrationPage.enterPassword(registrationTestData.password);
+
+    await registrationPage.togglePasswordVisibility();
+
+    await expect(registrationPage.passwordInput)
+        .toHaveAttribute('type', 'text');
+
+    await registrationPage.togglePasswordVisibility();
+
+    await expect(registrationPage.passwordInput)
+        .toHaveAttribute('type', 'password');
+});
+
 
 });
