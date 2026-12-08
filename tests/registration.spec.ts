@@ -2,6 +2,8 @@
 import { test, expect } from '../fixtures/baseTest';
 import { profileOptions } from '../test-data/registrationData';
 import { registrationTestData } from '../test-data/registrationData';
+import { invalidEmails } from '../test-data/registrationData';
+import { passwordBoundaryData } from '../test-data/registrationData';
 
 test.describe('Iruvar Registration Tests', () => {
 
@@ -157,5 +159,82 @@ test('REG_019 - Verify show and hide password functionality', async ({ registrat
         .toHaveAttribute('type', 'password');
 });
 
+test('REG_020 - Verify empty email validation', async ({ registrationPage }) => {
+
+    await registrationPage.enterEmail('');
+
+    const isMissing = await registrationPage.emailInput.evaluate(
+        (element: HTMLInputElement) => element.validity.valueMissing
+    );
+
+    expect(isMissing).toBe(true);
+});
+
+test('REG_021 - Verify invalid email format', async ({ registrationPage }) => {
+
+    await registrationPage.enterEmail('invalidemail');
+
+    const isInvalid = await registrationPage.emailInput.evaluate(
+        (element: HTMLInputElement) => element.validity.typeMismatch
+    );
+
+    expect(isInvalid).toBe(true);
+});
+
+for (const email of invalidEmails) {
+
+    test(`REG_022 - Verify invalid email: ${email}`, async ({ registrationPage }) => {
+
+        await registrationPage.enterEmail(email);
+
+        const isInvalid = await registrationPage.emailInput.evaluate(
+            (element: HTMLInputElement) => element.validity.typeMismatch
+        );
+
+        expect(isInvalid).toBe(true);
+    });
+}
+
+test('REG_023 - Verify empty password validation', async ({ registrationPage }) => {
+
+    await registrationPage.enterPassword('');
+
+    const isMissing = await registrationPage.passwordInput.evaluate(
+        (element: HTMLInputElement) => element.validity.valueMissing
+    );
+
+    expect(isMissing).toBe(true);
+});
+
+for (const data of passwordBoundaryData) {
+
+    test(`REG_024 - Verify password length: ${data.password.length}`, async ({ registrationPage }) => {
+
+        await registrationPage.passwordInput.fill('');
+
+        await registrationPage.passwordInput.pressSequentially(data.password);
+
+        const isValid = await registrationPage.passwordInput.evaluate(
+            (element: HTMLInputElement) => element.validity.valid
+        );
+
+        expect(isValid).toBe(data.expectedValid);
+
+    });
+}
+test('REG_025 - Verify Create account button is visible', async ({ registrationPage }) => {
+
+    await expect(registrationPage.createAccountButton).toBeVisible();
+});
+
+test('REG_026 - Verify Create account button text', async ({ registrationPage }) => {
+
+    await expect(registrationPage.createAccountButton).toHaveText('Create account');
+});
+
+test('REG_027 - Verify Create account button type', async ({ registrationPage }) => {
+
+    await expect(registrationPage.createAccountButton).toHaveAttribute('type', 'submit');
+});
 
 });

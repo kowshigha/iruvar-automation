@@ -11,6 +11,7 @@ export class RegistrationPage {
     readonly emailInput: Locator;
     readonly passwordInput: Locator;
     readonly passwordToggle: Locator;
+    readonly createAccountButton: Locator;
 
     constructor(page: Page) {
 
@@ -35,6 +36,10 @@ export class RegistrationPage {
         this.passwordToggle = this.registrationSection.getByRole('button', {
             name: /^(Show|Hide) password$/
         });
+        this.createAccountButton = this.registrationSection.getByRole('button', {
+    name: 'Create account',
+    exact: true
+});
     }
 
     async navigateToRegistrationPage() {
