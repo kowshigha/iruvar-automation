@@ -14,11 +14,9 @@ export class RegistrationPage {
     readonly createAccountButton: Locator;
 
     constructor(page: Page) {
-
         this.page = page;
 
         this.registrationSection = page.locator('#begin');
-
         this.profileForDropdown = page.locator('#homepage-profile-for');
 
         this.maleButton = this.registrationSection.getByRole('button', {
@@ -29,42 +27,83 @@ export class RegistrationPage {
         this.femaleButton = this.registrationSection.getByRole('button', {
             name: 'Female',
             exact: true
-        });        this.emailInput = page.locator('#homepage-register-email');
+        });
 
+        this.emailInput = page.locator('#homepage-register-email');
         this.passwordInput = page.locator('#homepage-register-password');
 
         this.passwordToggle = this.registrationSection.getByRole('button', {
             name: /^(Show|Hide) password$/
         });
+
         this.createAccountButton = this.registrationSection.getByRole('button', {
-    name: 'Create account',
-    exact: true
-});
+            name: 'Create account',
+            exact: true
+        });
     }
 
-    async navigateToRegistrationPage() {
+    // Navigation
+
+    async navigateToRegistrationPage(): Promise<void> {
         await this.page.goto('/#begin');
     }
 
-    async selectProfileFor(value: string) {
+    // User actions
+
+    async selectProfileFor(value: string): Promise<void> {
         await this.profileForDropdown.selectOption(value);
     }
 
-    async selectGender(gender: 'Male' | 'Female') {
-        await this.registrationSection.getByRole('button', {
-            name: gender,
-            exact: true
-        }).click();
+    async selectGender(gender: 'Male' | 'Female'): Promise<void> {
+        const genderButton = gender === 'Male'
+            ? this.maleButton
+            : this.femaleButton;
+
+        await genderButton.click();
     }
 
-    async enterEmail(email: string) {
+    async enterEmail(email: string): Promise<void> {
         await this.emailInput.fill(email);
     }
 
-    async enterPassword(password: string) {
+    async enterPassword(password: string): Promise<void> {
         await this.passwordInput.fill(password);
     }
 
-    async togglePasswordVisibility() {
-        await this.passwordToggle.click();    }
+    async typePassword(password: string): Promise<void> {
+        await this.passwordInput.fill('');
+        await this.passwordInput.pressSequentially(password);
+    }
+
+    async togglePasswordVisibility(): Promise<void> {
+        await this.passwordToggle.click();
+    }
+
+    // Email validation methods
+
+    async isEmailMissing(): Promise<boolean> {
+        return await this.emailInput.evaluate(
+            (element: HTMLInputElement) => element.validity.valueMissing
+        );
+    }
+
+    async isEmailInvalid(): Promise<boolean> {
+        return await this.emailInput.evaluate(
+            (element: HTMLInputElement) => element.validity.typeMismatch
+        );
+    }
+
+    // Password validation methods
+
+    async isPasswordMissing(): Promise<boolean> {
+        return await this.passwordInput.evaluate(
+            (element: HTMLInputElement) => element.validity.valueMissing
+        );
+    }
+
+    async isPasswordValid(): Promise<boolean> {
+        return await this.passwordInput.evaluate(
+            (element: HTMLInputElement) => element.validity.valid
+        );
+    }
 }
