@@ -201,23 +201,17 @@ test.describe('Iruvar Registration Tests', () => {
                 .toBe(data.expectedValid);
         });
     }
-
     // Create account button validation
-
     test('REG_025 - Verify Create account button is visible', async ({ registrationPage }) => {
         await expect(registrationPage.createAccountButton).toBeVisible();
     });
 
     test('REG_026 - Verify Create account button text', async ({ registrationPage }) => {
-
         await expect(registrationPage.createAccountButton)
             .toHaveText('Create account');
     });
-
     test('REG_027 - Verify Create account button type', async ({ registrationPage }) => {
-
         await expect(registrationPage.createAccountButton)
             .toHaveAttribute('type', 'submit');
     });
-
 });
