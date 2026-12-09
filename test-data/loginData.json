@@ -1,0 +1,26 @@
+{
+    "email": "qa-test@example.com",
+    "password": "Test@12345",
+    "invalidEmails": [
+        {
+            "id": "LG_011_1",
+            "email": "invalidemail"
+        },
+        {
+            "id": "LG_011_2",
+            "email": "test@"
+        },
+        {
+            "id": "LG_011_3",
+            "email": "@example.com"
+        },
+        {
+            "id": "LG_011_4",
+            "email": "test example@example.com"
+        },
+        {
+            "id": "LG_011_5",
+            "email": "test@@example.com"
+        }
+    ]
+}
